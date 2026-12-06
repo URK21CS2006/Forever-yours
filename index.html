@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Wedding Countdown</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #e8f4ff;
+    --blue: #7ab8e8;
+    --deep: #3b78a8;
+    --ink: #2f4f6b;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #f4faff 0%, var(--sky) 50%, #d6ebfb 100%);
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  /* floating hearts */
+  .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .hearts span {
+    position: absolute; bottom: -40px;
+    color: var(--blue); opacity: .45;
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+  }
+
+  main { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 50px 20px 70px; }
+
+  .names {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.6rem, 8vw, 4.8rem);
+    color: var(--deep);
+    line-height: 1.1;
+  }
+  .subtitle { font-style: italic; font-size: 1.3rem; margin-top: 8px; letter-spacing: 1px; }
+
+  /* photo */
+  .photo-frame {
+    width: min(340px, 85%);
+    aspect-ratio: 4 / 5;
+    margin: 34px auto 46px;
+    padding: 12px;
+    background: var(--white);
+    border-radius: 200px 200px 24px 24px;
+    box-shadow: 0 12px 35px rgba(59, 120, 168, .25);
+    border: 3px solid var(--blue);
+  }
+  .photo-frame > img {
+    width: 100%; height: 100%; object-fit: cover;
+    border-radius: 190px 190px 14px 14px;
+    display: block; background: var(--sky);
+  }
+
+  /* countdown */
+  .date-line { font-size: 1.5rem; font-weight: 600; color: var(--deep); margin-bottom: 18px; }
+  .countdown { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .box {
+    background: var(--white);
+    border: 2px solid var(--blue);
+    border-radius: 18px;
+    width: 120px; padding: 16px 8px;
+    box-shadow: 0 6px 18px rgba(122, 184, 232, .35);
+  }
+  .box .num { font-size: 2.8rem; font-weight: 600; color: var(--deep); line-height: 1; }
+  .box .lbl { font-size: 1rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 6px; }
+  #done { font-family: 'Great Vibes', cursive; font-size: 2.6rem; color: var(--deep); display: none; }
+
+  /* poem */
+  .poem {
+    margin: 55px auto 0;
+    max-width: 560px;
+    background: rgba(255, 255, 255, .75);
+    border-radius: 24px;
+    padding: 34px 26px;
+    box-shadow: 0 8px 25px rgba(59, 120, 168, .15);
+  }
+  .poem h2 { font-family: 'Great Vibes', cursive; font-size: 2.4rem; color: var(--deep); margin-bottom: 16px; }
+  .poem p { font-size: 1.3rem; font-style: italic; line-height: 1.8; margin-bottom: 18px; }
+  .sign { font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: var(--deep); }
+
+  footer { margin-top: 40px; font-size: 1.1rem; color: var(--deep); }
+  .date-line small { font-size: .8em; letter-spacing: 1px; }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 600px) {
+    main { padding: 32px 16px 50px; }
+    .subtitle { font-size: 1.15rem; }
+    .photo-frame { width: min(300px, 82%); margin: 26px auto; }
+    .date-line { font-size: 1.25rem; margin-bottom: 14px; }
+
+    /* four boxes in one neat row */
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .box { width: auto; padding: 12px 2px; border-radius: 14px; }
+    .box .num { font-size: 1.7rem; }
+    .box .lbl { font-size: .62rem; letter-spacing: 1px; }
+    #done { font-size: 2.1rem; }
+
+    .poem { margin-top: 38px; padding: 26px 18px; border-radius: 20px; }
+    .poem h2 { font-size: 2.1rem; }
+    .poem { padding: 24px 12px; }
+    .poem p { font-size: 1.04rem; line-height: 1.7; margin-bottom: 16px; text-wrap: balance; }
+    footer { font-size: 1rem; margin-top: 30px; }
+  }
+  @media (max-width: 600px) {
+    .journey { margin-top: 34px; padding: 20px 14px 22px; border-radius: 20px; }
+    .journey h3 { font-size: 1.85rem; }
+    .track { margin: 30px 14px 0; }
+    .journey .pct { font-size: 1.05rem; }
+    .journey .pct b { font-size: 1.25rem; }
+  }
+  @media (max-width: 360px) {
+    .box .num { font-size: 1.45rem; }
+    .poem p { font-size: 1.08rem; }
+  }
+
+  /* ---------- Unique touches ---------- */
+  /* glowing, softly pulsing photo frame */
+  .photo-frame { animation: glow 3.5s ease-in-out infinite; position: relative; }
+  @keyframes glow {
+    0%,100% { box-shadow: 0 12px 35px rgba(59,120,168,.25), 0 0 0 0 rgba(122,184,232,.5); }
+    50%     { box-shadow: 0 12px 35px rgba(59,120,168,.25), 0 0 0 16px rgba(122,184,232,0); }
+  }
+  /* two joined hearts, centred at the bottom of the photo */
+  .love-hearts {
+    position: absolute; left: 50%; bottom: -24px; transform: translateX(-50%);
+    width: 84px; height: 48px; border-radius: 30px;
+    background: var(--white); border: 2px solid var(--blue);
+    box-shadow: 0 4px 12px rgba(59,120,168,.3);
+    display: flex; align-items: center; justify-content: center;
+    animation: beatc 1.3s ease-in-out infinite;
+  }
+  .love-hearts svg { width: 60px; height: 34px; overflow: visible; }
+  @keyframes beatc {
+    0%,100% { transform: translateX(-50%) scale(1); }
+    15% { transform: translateX(-50%) scale(1.15); }
+    30% { transform: translateX(-50%) scale(1); }
+    45% { transform: translateX(-50%) scale(1.1); }
+  }
+  @keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } 45% { transform: scale(1.18); } }
+
+  /* the journey of love */
+  .journey {
+    margin: 44px auto 0; max-width: 560px;
+    background: rgba(255,255,255,.75); border-radius: 24px;
+    padding: 24px 22px 26px;
+    box-shadow: 0 8px 25px rgba(59,120,168,.15);
+  }
+  .journey h3 { font-family: 'Great Vibes', cursive; font-size: 2.1rem; color: var(--deep); font-weight: 400; line-height: 1.2; }
+  .track {
+    position: relative; height: 10px; margin: 32px 16px 0;
+    border-radius: 10px; background: rgba(122,184,232,.28);
+  }
+  .fill {
+    height: 100%; width: 0; border-radius: 10px;
+    background: linear-gradient(90deg, #bfe0f8, var(--blue));
+    transition: width 1.6s ease;
+  }
+  .walker {
+    position: absolute; top: calc(50% - 3px); left: 0; transform: translate(-50%, -50%);
+    font-size: 24px; line-height: 1; transition: left 1.6s ease; filter: drop-shadow(0 3px 4px rgba(59,120,168,.35));
+    animation: beat 1.3s ease-in-out infinite;
+  }
+  .goal {
+    position: absolute; right: -14px; top: 50%; transform: translateY(-50%);
+    font-size: 24px; line-height: 1;
+  }
+  .journey .pct { font-size: 1.15rem; font-style: italic; margin-top: 26px; line-height: 1.3; }
+  .journey .pct b { color: var(--deep); font-size: 1.4rem; }
+
+  /* poem stanzas rise gently into view */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 1.1s ease, transform 1.1s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo-frame, .love-hearts, .walker, .hearts span { animation: none; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<main>
+  <h1 class="names">Idhayan &amp; Rino</h1>
+  <p class="subtitle">Two hearts, one beautiful forever</p>
+
+  <!-- PHOTO: save your photo as couple.jpg in the same folder as this file -->
+  <div class="photo-frame">
+    <img src="couple.png" alt="Bride and Groom">
+    <div class="love-hearts" aria-hidden="true">
+      <svg viewBox="0 0 60 34" xmlns="http://www.w3.org/2000/svg">
+        <path transform="translate(2 4) rotate(-12 16 14)" d="M16 28 C4 18 0 12 0 8 C0 3 4 0 8.5 0 C11.5 0 14.5 1.8 16 4.5 C17.5 1.8 20.5 0 23.5 0 C28 0 32 3 32 8 C32 12 28 18 16 28Z" fill="#7ab8e8"/>
+        <path transform="translate(26 4) rotate(12 16 14)" d="M16 28 C4 18 0 12 0 8 C0 3 4 0 8.5 0 C11.5 0 14.5 1.8 16 4.5 C17.5 1.8 20.5 0 23.5 0 C28 0 32 3 32 8 C32 12 28 18 16 28Z" fill="#e46a8c" fill-opacity=".92"/>
+      </svg>
+    </div>
+  </div>
+
+  <p class="date-line">9 May 2027 &bull; 10:00 AM <small>IST</small></p>
+
+  <div class="countdown" id="countdown">
+    <div class="box"><div class="num" id="d">00</div><div class="lbl">Days</div></div>
+    <div class="box"><div class="num" id="h">00</div><div class="lbl">Hours</div></div>
+    <div class="box"><div class="num" id="m">00</div><div class="lbl">Minutes</div></div>
+    <div class="box"><div class="num" id="s">00</div><div class="lbl">Seconds</div></div>
+  </div>
+  <p id="done">Today is our wedding day! &hearts;</p>
+
+  <section class="journey">
+    <h3>Our Journey to "I Do"</h3>
+    <div class="track">
+      <div class="fill" id="fill"></div>
+      <div class="walker" id="walker">&#128153;</div>
+      <div class="goal">&#128141;</div>
+    </div>
+    <p class="pct"><b id="pct">0</b>% of the waiting is done</p>
+  </section>
+
+
+  <section class="poem">
+    <h2>Waiting for You</h2>
+    <p class="reveal">
+      Each morning wakes with your name on its breath,<br>
+      and every hour whispers, "Soon, my love, soon."<br>
+      I count the days like petals, soft and blue,<br>
+      each one a promise leading me to you.
+    </p>
+    <p class="reveal">
+      The sky grows patient, the stars lean in close,<br>
+      they know the secret my heart cannot hide:<br>
+      that all my tomorrows are tied to your hand,<br>
+      and I'd wait a thousand skies by your side.
+    </p>
+    <p class="reveal">
+      So hurry, sweet time, but gently, too,<br>
+      let me cherish this waiting, this ache, this glow,<br>
+      for on the ninth of May, I will see you there,<br>
+      and every wait will be worth it, I know.
+    </p>
+    <div class="sign reveal">Forever yours</div>
+  </section>
+
+  <footer>Counting every moment until we say &ldquo;I do&rdquo;</footer>
+</main>
+
+<script>
+  // Wedding: 9 May 2027, 10:00 AM Indian Standard Time (UTC+05:30)
+  // Fixed IST, so it is the same for every visitor wherever they are
+  const wedding = new Date('2027-05-09T10:00:00+05:30').getTime();
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function tick() {
+    const diff = wedding - Date.now();
+    if (diff <= 0) {
+      document.getElementById('countdown').style.display = 'none';
+      document.getElementById('done').style.display = 'block';
+      return;
+    }
+    document.getElementById('d').textContent = Math.floor(diff / 86400000);
+    document.getElementById('h').textContent = pad(Math.floor(diff % 86400000 / 3600000));
+    document.getElementById('m').textContent = pad(Math.floor(diff % 3600000 / 60000));
+    document.getElementById('s').textContent = pad(Math.floor(diff % 60000 / 1000));
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // floating hearts
+  const box = document.getElementById('hearts');
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('span');
+    h.textContent = '\u2665';
+    h.style.left = Math.random() * 100 + '%';
+    h.style.fontSize = 14 + Math.random() * 22 + 'px';
+    h.style.animationDuration = 9 + Math.random() * 12 + 's';
+    h.style.animationDelay = Math.random() * 10 + 's';
+    box.appendChild(h);
+  }
+
+  // journey progress: from the day the countdown began to the wedding (IST)
+  const startDay = new Date('2026-11-24T00:00:00+05:30').getTime();
+  function journey() {
+    let p = (Date.now() - startDay) / (wedding - startDay) * 100;
+    p = Math.max(0, Math.min(100, p));
+    document.getElementById('fill').style.width = p + '%';
+    document.getElementById('walker').style.left = p + '%';
+    document.getElementById('pct').textContent = p.toFixed(1);
+  }
+  setTimeout(journey, 400);
+  setInterval(journey, 60000);
+
+  // poem stanzas fade in as you scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+  }), { threshold: .25 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+</script>
+</body>
+</html>
