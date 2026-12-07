@@ -167,13 +167,18 @@
     transition: width 1.6s ease;
   }
   .walker {
-    position: absolute; top: calc(50% - 3px); left: 0; transform: translate(-50%, -50%);
-    font-size: 24px; line-height: 1; transition: left 1.6s ease; filter: drop-shadow(0 3px 4px rgba(59,120,168,.35));
+    position: absolute; top: 50%; left: 0;
+    width: 28px; height: 28px; margin: -14px 0 0 -14px; /* exact centre on the bar */
+    display: flex; align-items: center; justify-content: center;
+    transition: left 1.6s ease; filter: drop-shadow(0 3px 4px rgba(59,120,168,.35));
     animation: beat 1.3s ease-in-out infinite;
   }
+  .walker svg { width: 26px; height: 24px; display: block; }
   .goal {
-    position: absolute; right: -14px; top: 50%; transform: translateY(-50%);
-    font-size: 24px; line-height: 1;
+    position: absolute; right: -14px; top: 50%;
+    width: 28px; height: 28px; margin-top: -14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; line-height: 1;
   }
   .journey .pct { font-size: 1.15rem; font-style: italic; margin-top: 26px; line-height: 1.3; }
   .journey .pct b { color: var(--deep); font-size: 1.4rem; }
@@ -221,7 +226,7 @@
     <h3>Our Journey to "I Do"</h3>
     <div class="track">
       <div class="fill" id="fill"></div>
-      <div class="walker" id="walker">&#128153;</div>
+      <div class="walker" id="walker"><svg viewBox="0 0 32 28" xmlns="http://www.w3.org/2000/svg"><path d="M16 28 C4 18 0 12 0 8 C0 3 4 0 8.5 0 C11.5 0 14.5 1.8 16 4.5 C17.5 1.8 20.5 0 23.5 0 C28 0 32 3 32 8 C32 12 28 18 16 28Z" fill="#4f9fdc"/></svg></div>
       <div class="goal">&#128141;</div>
     </div>
     <p class="pct"><b id="pct">0</b>% of the waiting is done</p>
@@ -288,8 +293,8 @@
     box.appendChild(h);
   }
 
-  // journey progress: from the day the countdown began to the wedding (IST)
-  const startDay = new Date('2026-11-24T00:00:00+05:30').getTime();
+  // journey progress: from 6 September 2026 to the wedding, 9 May 2027 (IST)
+  const startDay = new Date('2026-09-06T00:00:00+05:30').getTime();
   function journey() {
     let p = (Date.now() - startDay) / (wedding - startDay) * 100;
     p = Math.max(0, Math.min(100, p));
